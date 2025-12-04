@@ -410,8 +410,8 @@ export class SpaceEnvironment {
     }
 
     update(dt, cameraPos) {
-        // Infinite stars
-        this.stars.position.copy(cameraPos);
+        // Subtle star drift; keep starfield static in world space to avoid jitter tied to camera movement
+        this.stars.rotation.y += dt * 0.01;
 
         // Generate Asteroids ahead
         const leadZ = cameraPos.z + 300;
