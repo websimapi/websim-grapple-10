@@ -247,7 +247,7 @@ export class SpaceEnvironment {
         
         // Create a deep starfield
         for(let i=0; i<count; i++) {
-            const r = 1500 + Math.random() * 2000; 
+            const r = 4000 + Math.random() * 4000; 
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(2 * Math.random() - 1);
             pos.push(

@@ -19,8 +19,9 @@ export class Game {
         this.scene.fog = new THREE.FogExp2(0x050505, 0.002);
 
         // Camera setup
-        this.camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 5000);
+        this.camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.5, 12000);
         this.cameraOffset = new THREE.Vector3(0, 20, -15); // Behind and above
+        this.cameraLookAt = new THREE.Vector3(0, 0, 0);
 
         // Renderer
         this.renderer = new THREE.WebGLRenderer({ 
@@ -171,6 +172,10 @@ export class Game {
 
         this.trackManager = new TrackManager(this.scene);
         this.car = new Car(this.scene);
+        
+        // Reset camera smoothing
+        this.cameraLookAt.copy(this.car.position);
+        this.camera.position.copy(this.car.position).add(new THREE.Vector3(0, 30, 20));
 
         this.isRunning = true;
         this.isCrashing = false;
@@ -236,7 +241,9 @@ export class Game {
         // Slower camera follow during explosion for cinematic effect
         const lerpSpeed = this.explosionTriggered ? dt * 2 : dt * 3;
         this.camera.position.lerp(targetCamPos, lerpSpeed);
-        this.camera.lookAt(this.car.position);
+        
+        this.cameraLookAt.lerp(this.car.position, dt * 5);
+        this.camera.lookAt(this.cameraLookAt);
     }
 
     triggerExplosion() {
@@ -332,7 +339,9 @@ export class Game {
 
             const targetCamPos = this.car.position.clone().add(new THREE.Vector3(0, 30, 20)); // High angle looking down
             this.camera.position.lerp(targetCamPos, dt * 5);
-            this.camera.lookAt(this.car.position);
+            
+            this.cameraLookAt.lerp(this.car.position, dt * 8);
+            this.camera.lookAt(this.cameraLookAt);
 
             // SFX Logic
             if(this.car.grappleState === 'FIRING' && !this.grappleSound.isPlaying && this.grappleSound.buffer) {
