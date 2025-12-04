@@ -247,7 +247,7 @@ export class SpaceEnvironment {
         
         // Create a deep starfield
         for(let i=0; i<count; i++) {
-            const r = 800 + Math.random() * 400; 
+            const r = 1500 + Math.random() * 2000; 
             const theta = Math.random() * Math.PI * 2;
             const phi = Math.acos(2 * Math.random() - 1);
             pos.push(
@@ -411,6 +411,8 @@ export class SpaceEnvironment {
 
     update(dt, cameraPos) {
         // Subtle star drift; keep starfield static in world space to avoid jitter tied to camera movement
+        // We move the starfield container with the camera to simulate infinite distance (skybox effect)
+        this.stars.position.copy(cameraPos);
         this.stars.rotation.y += dt * 0.01;
 
         // Generate Asteroids ahead

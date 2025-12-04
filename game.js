@@ -19,7 +19,7 @@ export class Game {
         this.scene.fog = new THREE.FogExp2(0x050505, 0.002);
 
         // Camera setup
-        this.camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        this.camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 5000);
         this.cameraOffset = new THREE.Vector3(0, 20, -15); // Behind and above
 
         // Renderer
