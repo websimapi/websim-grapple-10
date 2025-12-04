@@ -260,12 +260,13 @@ export class SpaceEnvironment {
         
         const mat = new THREE.PointsMaterial({
             color: 0xffffff,
-            size: 1.5,
-            sizeAttenuation: false,
+            size: 15.0, // Increased size for attenuation
+            sizeAttenuation: true, // Enable perspective scaling to reduce pixel flicker
             fog: false // Stars remain bright
         });
         
         this.stars = new THREE.Points(geo, mat);
+        this.stars.frustumCulled = false; 
         this.stars.renderOrder = -1; 
         this.scene.add(this.stars);
     }

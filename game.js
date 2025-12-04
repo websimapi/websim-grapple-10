@@ -332,15 +332,19 @@ export class Game {
             this.scoreEl.innerText = `DISTANCE: ${Math.floor(this.distanceTraveled)}m`;
             this.grappleScoreEl.innerText = `GRAPPLES: ${this.car.grappleCount}`;
 
-            // Camera Follow (Smooth)
-            // Target pos: car pos + offset rotated by car direction? 
-            // Or just overhead? "Top down" usually implies fixed orientation.
-            // Let's do fixed orientation top-down but following position.
-
-            const targetCamPos = this.car.position.clone().add(new THREE.Vector3(0, 30, 20)); // High angle looking down
-            this.camera.position.lerp(targetCamPos, dt * 5);
+            // Camera Follow (Rigid X/Z to fix jitter)
+            // We only smooth the Y axis to dampen vertical bumps
+            const targetCamY = this.car.position.y + 30;
             
-            this.cameraLookAt.lerp(this.car.position, dt * 8);
+            this.camera.position.x = this.car.position.x;
+            this.camera.position.z = this.car.position.z + 20; // Fixed offset
+            this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, targetCamY, dt * 5);
+            
+            // Look directly at car to prevent drift/jitter, but smooth Y look
+            this.cameraLookAt.x = this.car.position.x;
+            this.cameraLookAt.z = this.car.position.z;
+            this.cameraLookAt.y = THREE.MathUtils.lerp(this.cameraLookAt.y, this.car.position.y, dt * 10);
+            
             this.camera.lookAt(this.cameraLookAt);
 
             // SFX Logic
